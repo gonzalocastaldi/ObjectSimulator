@@ -1,0 +1,62 @@
+<div class="create-variable-container">
+  <h2>Crear Variable</h2>
+  
+  <form [formGroup]="variableForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="name">Nombre de la variable</label>
+      <input 
+        type="text" 
+        id="name"
+        formControlName="name" 
+        placeholder="Ingrese el nombre"
+        [class.error]="variableForm.get('name')?.invalid && variableForm.get('name')?.touched"
+      >
+      <div class="error-message" *ngIf="variableForm.get('name')?.invalid && variableForm.get('name')?.touched">
+        El nombre es requerido
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="type">Tipo de variable</label>
+      <input 
+        type="text" 
+        id="type"
+        formControlName="type" 
+        placeholder="Ingrese el tipo"
+        [class.error]="variableForm.get('type')?.invalid && variableForm.get('type')?.touched"
+      >
+      <div class="error-message" *ngIf="variableForm.get('type')?.invalid && variableForm.get('type')?.touched">
+        El tipo es requerido
+      </div>
+    </div>
+
+        <div class="form-group">
+      <label for="instance">Instancia de variable</label>
+      <input
+        type="text"
+        id="instance"
+        formControlName="instance"
+        placeholder="Ingrese la instancia"
+        [class.error]="variableForm.get('instance')?.invalid && variableForm.get('instance')?.touched"
+      >
+      <div class="error-message" *ngIf="variableForm.get('instance')?.invalid && variableForm.get('instance')?.touched">
+        La instancia es requerida
+      </div>
+    </div>
+
+    <div class="form-group" style="display: none;">
+      <label for="accessModifier">Modificador de Acceso</label>
+      <input
+        type="hidden"
+        id="accessModifier"
+        formControlName="accessModifier"
+        value="public"
+      >
+    </div>
+
+    <div class="button-container">
+      <button type="button" class="btn btn-secondary" (click)="onCancel()">Cancelar</button>
+      <button type="submit" class="btn btn-primary" [disabled]="!variableForm.valid">Crear</button>
+    </div>
+  </form>
+</div> 

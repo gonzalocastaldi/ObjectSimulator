@@ -1,0 +1,410 @@
+{
+	"info": {
+		"_postman_id": "145f312f-e3c6-459c-a915-08724ff713fa",
+		"name": "Obligatorio 1 - Diseño 2 Copy",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "43653011",
+		"_collection_link": "https://diseo-2-team.postman.co/workspace/Dise%C3%B1o-2-Team-Workspace~3392e7d3-9889-4b44-81f2-4e8cacd5df26/collection/43653011-145f312f-e3c6-459c-a915-08724ff713fa?action=share&source=collection_link&creator=43653011"
+	},
+	"item": [
+		{
+			"name": "Classes",
+			"item": [
+				{
+					"name": "GetAllClasses",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": ""
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetClassById",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": ""
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CreateClass",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"AutenticadorPassword\",\r\n  \"isAbstract\": false,\r\n  \"isSealed\": true,\r\n  \"parentClass\": \"Autenticador\",\r\n  \"attributes\": [\r\n    {\r\n      \"name\": \"clavePrivada\",\r\n      \"type\": \"string\",\r\n      \"accessModifier\": \"private\"\r\n    }\r\n  ],\r\n  \"methods\": [\r\n    {\r\n      \"name\": \"ValidarCredenciales\",\r\n      \"returnType\": \"bool\",\r\n      \"isAbstract\": false,\r\n      \"isSealed\": true,\r\n      \"accessModifier\": \"protected\",\r\n      \"parameters\": [\r\n        {\r\n          \"name\": \"usuario\",\r\n          \"type\": \"Usuario\"\r\n        }\r\n      ],\r\n      \"localVariables\": [],\r\n      \"invokedMethods\": [\r\n        \"usuario.Validar()\", \"clavePrivada.ToString()\"\r\n      ]\r\n    }\r\n  ]\r\n}\r\n\r\n\r\n\r\n\r\n\r\n\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/classes",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"classes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "UpdateClass",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/classes/:{classId}",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"classes",
+								":{classId}"
+							],
+							"variable": [
+								{
+									"key": "{classId}",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DeleteClass",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": ""
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Methods",
+			"item": [
+				{
+					"name": "GetAllMethods",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": ""
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetMethodById",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": ""
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CreateMethod",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Correr\",\r\n  \"returnType\": \"void\",\r\n  \"isAbstract\": false,\r\n  \"isSealed\": false,\r\n  \"accessModifier\": \"public\",\r\n  \"parameters\": [],\r\n  \"localVariables\": []\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/methods/:{classId}",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"methods",
+								":{classId}"
+							],
+							"variable": [
+								{
+									"key": "{classId}",
+									"value": "C9DBB59F-1515-4130-8D02-32D15B2396C0"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DeleteMethod",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/methods/:{methodId}",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"methods",
+								":{methodId}"
+							],
+							"variable": [
+								{
+									"key": "{methodId}",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Attributes",
+			"item": [
+				{
+					"name": "GetAllAttributes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/attributes",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"attributes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetAttributeById",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": ""
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CreateAttribute",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\" : \"AtributoPrueba\",\r\n    \"type\" : \"SMS\",\r\n    \"accessModifier\" : \"public\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/attributes/:{classId}",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"attributes",
+								":{classId}"
+							],
+							"variable": [
+								{
+									"key": "{classId}",
+									"value": "45BBB93F-786C-43C7-8BE0-5406D4A15325"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "UpdateAttribute",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": ""
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DeleteAttribute",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/attributes/:{attributeId}",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"attributes",
+								":{attributeId}"
+							],
+							"variable": [
+								{
+									"key": "{attributeId}",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Variables",
+			"item": [
+				{
+					"name": "GetAllVariables",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": ""
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetVariableById",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": ""
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Parameters",
+			"item": [
+				{
+					"name": "GetAllParameters",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": ""
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetParameterById",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": ""
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Executions",
+			"item": [
+				{
+					"name": "SimulateExecution",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"referenceType\": \"RecetaCafe\",\r\n  \"objectToCreateType\": \"RecetaCafe\",\r\n  \"referenceMethodToExecute\": \"Preparar()\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/executions",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"executions"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "url",
+			"value": "https://localhost:1433/api/v1",
+			"type": "string"
+		}
+	]
+}

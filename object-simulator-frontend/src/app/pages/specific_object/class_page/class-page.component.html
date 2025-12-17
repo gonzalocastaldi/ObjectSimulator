@@ -1,0 +1,57 @@
+<section class="container my-5">
+  <h2 class="fw-bold mb-4 text-center display-6">Gestión de Clases</h2>
+  <div class="row">
+    <div class="col-12 col-md-3">
+      <div class="d-flex flex-column gap-3 align-items-stretch">
+        <button class="btn btn-primary" (click)="onVisualizarTodos()">Visualizar todas las clases</button>
+        <button class="btn btn-outline-primary" (click)="onVisualizarPorId()">Visualizar clase por ID</button>
+        <button class="btn btn-success" (click)="onCrear()">Crear clase</button>
+        <button class="btn btn-danger" (click)="onEliminar()">Eliminar clase</button>
+        <button class="btn btn-warning" (click)="onModificar()">Modificar clase</button>
+      </div>
+    </div>
+    <div class="col-12 col-md-9">
+      <!-- Formulario de actualización de clase -->
+      <div *ngIf="showUpdateClassForm" class="update-form-container">
+        <app-update-class
+          [classIdToUpdate]="classIdToUpdate"
+          (formSubmit)="onVisualizarTodos(); closeUpdateClassForm()"
+          (cancel)="closeUpdateClassForm()">
+        </app-update-class>
+      </div>
+
+      <!-- Formulario de creación de clase -->
+      <div *ngIf="showCreateClassForm && !showUpdateClassForm" class="create-form-container">
+        <app-create-class
+          (formSubmit)="onClassCreated($event)"
+          (cancel)="closeCreateClassForm()">
+        </app-create-class>
+      </div>
+
+      <!-- Componente para eliminar por ID -->
+      <div *ngIf="showDeleteByIdInput && !showUpdateClassForm" class="delete-by-id-container">
+        <app-delete-by-id
+          [deleteObjectById]="deleteClassByIdVoid.bind(this)"
+          [fetchObjects]="classService.getAllClasses.bind(classService)"
+          objectName="clase"
+          (deleted)="onClassDeleted()"
+          (cancel)="closeDeleteByIdInput()">
+        </app-delete-by-id>
+      </div>
+
+      <!-- Lista de clases y visualizar por id -->
+      <div *ngIf="!showCreateClassForm && !showDeleteByIdInput && !showUpdateClassForm">
+        <div *ngIf="classes.length > 0 && !showVisualizeByIdInput">
+          <h3 class="mt-4 mb-3">Listado de Clases</h3>
+          <app-visualize-all [items]="classes"></app-visualize-all>
+        </div>
+        <div *ngIf="showVisualizeByIdInput">
+          <app-visualize-by-id [fetchObjectById]="classService.getClassById.bind(classService)"></app-visualize-by-id>
+        </div>
+        <div *ngIf="hasSearched && classes.length === 0" class="alert alert-info mt-4" role="alert">
+          No hay clases para mostrar. Presiona "Visualizar todas las clases" para cargarlas.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

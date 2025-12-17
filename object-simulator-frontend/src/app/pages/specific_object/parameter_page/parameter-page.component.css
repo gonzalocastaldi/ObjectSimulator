@@ -1,0 +1,10 @@
+section { min-height: 60vh; }
+button { min-width: 220px; }
+
+.visualize-by-id-container {
+  margin-top: 20px; /* Adjust as needed */
+  padding: 20px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+} 

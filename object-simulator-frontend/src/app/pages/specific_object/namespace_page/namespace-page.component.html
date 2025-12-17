@@ -1,0 +1,35 @@
+<section class="container my-5">
+  <h2 class="fw-bold mb-4 text-center display-6">Gestión de Namespaces</h2>
+  <div class="row">
+    <div class="col-12 col-md-3">
+      <div class="d-flex flex-column gap-3 align-items-stretch">
+        <button class="btn btn-primary" (click)="onVisualizarTodos()">Visualizar todos los namespaces</button>
+        <button class="btn btn-outline-primary" (click)="onVisualizarPorId()">Visualizar namespace por ID</button>
+        <button class="btn btn-success" (click)="onCrear()">Crear namespace</button>
+      </div>
+    </div>
+    <div class="col-12 col-md-9">
+      <!-- Componente para crear namespace -->
+      <div *ngIf="showCreateNamespaceForm" class="create-form-container">
+        <app-create-namespace
+          (formSubmit)="onNamespaceCreated($event)"
+          (cancel)="closeCreateNamespaceForm()">
+        </app-create-namespace>
+      </div>
+
+      <!-- Componente para visualizar por ID -->
+      <div *ngIf="showVisualizeByIdInput" class="visualize-by-id-container">
+        <app-visualize-by-id [fetchObjectById]="namespaceService.getNamespaceById.bind(namespaceService)"></app-visualize-by-id>
+      </div>
+
+      <!-- Componente para visualizar todos -->
+      <div *ngIf="namespaces.length > 0 && hasSearched && !showVisualizeByIdInput && !showCreateNamespaceForm">
+        <h3 class="mt-4 mb-3">Listado de Namespaces</h3>
+        <app-visualize-all [items]="namespaces"></app-visualize-all>
+      </div>
+      <div *ngIf="hasSearched && namespaces.length === 0 && !showVisualizeByIdInput && !showCreateNamespaceForm" class="alert alert-info mt-4" role="alert">
+        No hay namespaces para mostrar. Presiona "Visualizar todos los namespaces" para cargarlos.
+      </div>
+    </div>
+  </div>
+</section> 

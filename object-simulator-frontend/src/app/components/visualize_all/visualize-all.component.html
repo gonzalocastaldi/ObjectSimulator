@@ -1,0 +1,20 @@
+<div *ngIf="items.length === 0" class="alert alert-info text-center">
+  No hay variables creadas.
+</div>
+<div class="row g-4" *ngIf="items.length > 0">
+  <div class="col-12 col-md-6 col-lg-4" *ngFor="let item of items">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <ng-container *ngIf="item && (item | keyvalue).length > 0">
+          <h5 class="fw-bold fs-5 mb-3">{{ getDisplayName(item) }}</h5>
+          <div *ngFor="let field of (item | keyvalue)">
+            <ng-container *ngIf="field.key !== 'title' && !(hideId && field.key === 'id')">
+              <span class="fw-semibold">{{ field.key }}:</span> {{ formatFieldValue(field.key, field.value) }}
+              <br />
+            </ng-container>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</div>

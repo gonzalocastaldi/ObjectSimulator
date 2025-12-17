@@ -1,0 +1,42 @@
+<div class="create-interface-method-container">
+    <h3>Crear Método de Interfaz</h3>
+    <form [formGroup]="methodForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="name">Nombre del método</label>
+        <input type="text" id="name" formControlName="name" placeholder="Ingrese el nombre" [class.error]="methodForm.get('name')?.invalid && methodForm.get('name')?.touched">
+        <div class="error-message" *ngIf="methodForm.get('name')?.invalid && methodForm.get('name')?.touched">
+          El nombre es requerido
+        </div>
+      </div>
+  
+      <div class="form-group">
+        <label for="returnType">Tipo de retorno</label>
+        <input type="text" id="returnType" formControlName="returnType" placeholder="Ingrese el tipo de retorno" [class.error]="methodForm.get('returnType')?.invalid && methodForm.get('returnType')?.touched">
+        <div class="error-message" *ngIf="methodForm.get('returnType')?.invalid && methodForm.get('returnType')?.touched">
+          El tipo de retorno es requerido
+        </div>
+      </div>
+  
+      <div class="section">
+        <h4>Parámetros</h4>
+        <button type="button" class="btn btn-secondary" (click)="openParameterModal()">Agregar Parámetro</button>
+        <div class="list-container" *ngIf="parameters.length > 0">
+          <div class="list-item" *ngFor="let param of parameters; let i = index">
+            <span>{{param.name}}: {{param.type}}</span>
+            <button type="button" class="btn btn-danger" (click)="removeParameter(i)">Eliminar</button>
+          </div>
+        </div>
+      </div>
+  
+      <div class="button-container">
+        <button type="button" class="btn btn-secondary" (click)="onCancel()">Cancelar</button>
+        <button type="submit" class="btn btn-primary" [disabled]="!methodForm.valid">Agregar</button>
+      </div>
+    </form>
+  
+    <div class="modal" *ngIf="showParameterModal">
+      <div class="modal-content">
+        <app-create-parameter (formSubmit)="addParameter($event)" (cancel)="closeParameterModal()"></app-create-parameter>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,41 @@
+<!-- Hero existente -->
+<div class="hero-section position-relative d-flex align-items-center justify-content-center text-center">
+  <img src="/geometry_objects.jpg" alt="Objetos geométricos" class="hero-bg-img">
+  <div class="hero-overlay position-absolute top-0 start-0 w-100 h-100"></div>
+  <div class="hero-content position-absolute top-50 start-50 translate-middle w-100 px-3">
+    <h1 class="display-3 fw-bold mb-3 text-white hero-title">Simulador de Objetos</h1>
+    <p class="lead text-white mb-4 hero-subtitle">Experimenta con la programación orientada a objetos de una manera interactiva y visual. Crea objectos que interactúan y haz simulaciones de métodos.</p>
+    <a routerLink="/simulador" class="btn btn-primary btn-lg px-4">Comenzar a simular</a>
+  </div>
+</div>
+
+<!-- Sección de características principales -->
+<section class="container my-5">
+  <h2 class="fw-bold mb-4 text-center display-6">Características principales</h2>
+  <div class="row g-4 justify-content-center">
+    <div class="col-12 col-md-4">
+      <app-card 
+        title="Simulación interactiva"
+        description="Crea y manipula objetos en un entorno dinámico. Observa cómo interactúan y responden a tus acciones."
+        icon="/codigo.png"
+        class="card-border-gray"
+      />
+    </div>
+    <div class="col-12 col-md-4">
+      <app-card 
+        title="Diseño visual"
+        description="Utiliza una interfaz intuitiva para diseñar tus objetos y sus relaciones. No se requiere experiencia en programación."
+        icon="/puzzle.png"
+        class="card-border-gray"
+      />
+    </div>
+    <div class="col-12 col-md-4">
+      <app-card 
+        title="Tracking en tiempo real"
+        description="Podrás ver en tiempo real los objetos que se han creado, todo en un diseño minimalista y elegante."
+        icon="/binoculares.png"
+        class="card-border-gray"
+      />
+    </div>
+  </div>
+</section>

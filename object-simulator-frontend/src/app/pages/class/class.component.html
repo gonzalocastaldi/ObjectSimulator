@@ -1,0 +1,29 @@
+<div class="class-container">
+  <div class="header">
+    <h1>Clases</h1>
+    <button class="btn btn-primary" (click)="toggleCreateClassForm()">
+      Crear Clase
+    </button>
+    <button class="btn btn-secondary" (click)="toggleUpdateClassForm()">
+      Modificar Clase
+    </button>
+  </div>
+
+  <div class="content">
+    <div *ngIf="showCreateClassForm">
+      <app-create-class
+        (formSubmit)="onClassCreated($event)"
+        (cancel)="toggleCreateClassForm()">
+      </app-create-class>
+    </div>
+
+    <div *ngIf="showUpdateClassForm">
+      <app-update-class
+        [classIdToUpdate]="selectedClassIdForUpdate"
+        (formSubmit)="onClassUpdated($event)"
+        (cancel)="toggleUpdateClassForm()">
+      </app-update-class>
+    </div>
+    <!-- Aquí irá el contenido de la lista de clases -->
+  </div>
+</div> 

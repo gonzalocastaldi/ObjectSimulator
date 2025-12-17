@@ -1,0 +1,8 @@
+@TestFS_HostAddress = http://localhost:5008
+ 
+GET {{TestFS_HostAddress}}/weatherforecast/
+
+Accept: application/json
+
+###
+ 

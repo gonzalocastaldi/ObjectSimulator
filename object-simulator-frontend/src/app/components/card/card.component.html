@@ -1,0 +1,15 @@
+<div class="card h-100 shadow-sm border-0">
+  <div class="card-body text-center">
+    <div *ngIf="icon" class="mb-3">
+      <ng-container *ngIf="icon.endsWith('.png') || icon.endsWith('.jpg') || icon.endsWith('.svg'); else iconClass">
+        <img [src]="icon" alt="icon" width="48" height="48" />
+      </ng-container>
+      <ng-template #iconClass>
+        <i [class]="icon + ' fs-1 text-primary'"></i>
+      </ng-template>
+    </div>
+    <h5 class="card-title fw-bold mb-2">{{ title }}</h5>
+    <p class="card-text text-secondary">{{ description }}</p>
+    <button *ngIf="buttonText" class="btn btn-outline-primary mt-3" (click)="buttonClick.emit()">{{ buttonText }}</button>
+  </div>
+</div>

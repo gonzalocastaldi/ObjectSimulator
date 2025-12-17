@@ -1,0 +1,51 @@
+<div class="create-parameter-container">
+  <h2>Crear Parámetro</h2>
+  
+  <form [formGroup]="parameterForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="name">Nombre del parámetro</label>
+      <input 
+        type="text" 
+        id="name"
+        formControlName="name" 
+        placeholder="Ingrese el nombre"
+        [class.error]="parameterForm.get('name')?.invalid && parameterForm.get('name')?.touched"
+      >
+      <div class="error-message" *ngIf="parameterForm.get('name')?.invalid && parameterForm.get('name')?.touched">
+        El nombre es requerido
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="type">Tipo de parámetro</label>
+      <input 
+        type="text" 
+        id="type"
+        formControlName="type" 
+        placeholder="Ingrese el tipo"
+        [class.error]="parameterForm.get('type')?.invalid && parameterForm.get('type')?.touched"
+      >
+      <div class="error-message" *ngIf="parameterForm.get('type')?.invalid && parameterForm.get('type')?.touched">
+        El tipo es requerido
+      </div>
+    </div>
+        <div class="form-group">
+      <label for="instance">Instancia de parámetro</label>
+      <input 
+        type="text" 
+        id="instance"
+        formControlName="instance" 
+        placeholder="Ingrese la instancia"
+        [class.error]="parameterForm.get('instance')?.invalid && parameterForm.get('instance')?.touched"
+      >
+      <div class="error-message" *ngIf="parameterForm.get('instance')?.invalid && parameterForm.get('instance')?.touched">
+        La instancia es requerida
+      </div>
+    </div>
+
+    <div class="button-container">
+      <button type="button" class="btn btn-secondary" (click)="onCancel()">Cancelar</button>
+      <button type="submit" class="btn btn-primary" [disabled]="!parameterForm.valid">Crear</button>
+    </div>
+  </form>
+</div> 

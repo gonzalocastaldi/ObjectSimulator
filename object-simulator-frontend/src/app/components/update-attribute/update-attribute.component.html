@@ -1,0 +1,51 @@
+<div class="update-attribute-container">
+  <h2>Modificar Atributo</h2>
+  <form [formGroup]="updateForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="attributeId">Seleccione un atributo</label>
+      <select
+        id="attributeId"
+        formControlName="attributeId"
+        (change)="onAttributeSelect($event)"
+        [class.error]="updateForm.get('attributeId')?.invalid && updateForm.get('attributeId')?.touched">
+        <option value="" disabled>Seleccione un atributo</option>
+        <option *ngFor="let attr of attributes" [value]="attr.id">{{ attr.name }}</option>
+      </select>
+      <div class="error-message" *ngIf="updateForm.get('attributeId')?.invalid && updateForm.get('attributeId')?.touched">
+        El atributo es requerido
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="name">Nombre del atributo</label>
+      <input type="text" id="name" formControlName="name" placeholder="Nuevo nombre">
+    </div>
+
+    <div class="form-group">
+      <label for="type">Tipo de atributo</label>
+      <input type="text" id="type" formControlName="type" placeholder="Nuevo tipo">
+    </div>
+
+    <div class="form-group">
+      <label for="instance">Instancia del atributo</label>
+      <input type="text" id="instance" formControlName="instance" placeholder="Nueva instancia">
+    </div>
+
+    <div class="form-group">
+      <label for="accessModifier">Modificador de acceso</label>
+      <select id="accessModifier" formControlName="accessModifier">
+        <option value="">Sin cambio</option>
+        <option *ngFor="let modifier of accessModifiers" [value]="modifier">{{modifier}}</option>
+      </select>
+    </div>
+
+    <div class="button-container">
+      <button type="button" class="btn btn-secondary" (click)="onCancel()">Cancelar</button>
+      <button type="submit" class="btn btn-primary" [disabled]="updateForm.invalid">Modificar</button>
+    </div>
+
+    <div *ngIf="alertMessage" class="alert mt-3" [ngClass]="alertType === 'success' ? 'alert-success' : 'alert-danger'">
+      {{ alertMessage }}
+    </div>
+  </form>
+</div>

@@ -1,0 +1,103 @@
+<div class="execute-method-container">
+
+  <div class="row">
+    <!-- Lado Izquierdo: Formulario de Entrada -->
+    <div class="col-12 col-md-5">
+      <div class="card shadow-sm p-4">
+        <form [formGroup]="executionForm" (ngSubmit)="onExecute()">
+          <div class="form-group mb-3">
+            <label for="referenceType" class="form-label">Tipo de Referencia</label>
+            <input
+              type="text"
+              id="referenceType"
+              formControlName="referenceType"
+              class="form-control"
+              placeholder="Ingrese el tipo de referencia"
+              [class.is-invalid]="executionForm.get('referenceType')?.invalid && executionForm.get('referenceType')?.touched"
+            >
+            <div class="invalid-feedback" *ngIf="executionForm.get('referenceType')?.invalid && executionForm.get('referenceType')?.touched">
+              Tipo de referencia es requerido.
+            </div>
+          </div>
+
+          <div class="form-group mb-3">
+            <label for="objectToCreateType" class="form-label">Tipo de Objeto a Crear</label>
+            <input
+              type="text"
+              id="objectToCreateType"
+              formControlName="objectToCreateType"
+              class="form-control"
+              placeholder="Ingrese el tipo de objeto"
+              [class.is-invalid]="executionForm.get('objectToCreateType')?.invalid && executionForm.get('objectToCreateType')?.touched"
+            >
+            <div class="invalid-feedback" *ngIf="executionForm.get('objectToCreateType')?.invalid && executionForm.get('objectToCreateType')?.touched">
+              Tipo de objeto a crear es requerido.
+            </div>
+          </div>
+
+          <div class="form-group mb-3">
+            <label for="referenceMethodToExecute" class="form-label">Método a Ejecutar</label>
+            <input
+              type="text"
+              id="referenceMethodToExecute"
+              formControlName="referenceMethodToExecute"
+              class="form-control"
+              placeholder="Ingrese un metodo a ejecutar"
+              [class.is-invalid]="executionForm.get('referenceMethodToExecute')?.invalid && executionForm.get('referenceMethodToExecute')?.touched"
+            >
+            <div class="invalid-feedback" *ngIf="executionForm.get('referenceMethodToExecute')?.invalid && executionForm.get('referenceMethodToExecute')?.touched">
+              Método a ejecutar es requerido.
+            </div>
+          </div>
+
+          <div class="form-group mb-3">
+            <label for="format" class="form-label">Formato de Salida</label>
+            <select
+              id="format"
+              formControlName="format"
+              class="form-select"
+            >
+              <option *ngFor="let format of availableFormats" [value]="format">{{ getDisplayNameForFormat(format) }}</option>
+            </select>
+          </div>
+
+          <div class="form-group mb-3">
+            <label for="apiKey" class="form-label">API Key (Opcional)</label>
+            <input
+              type="text"
+              id="apiKey"
+              formControlName="apiKey"
+              class="form-control"
+              placeholder="Ingrese su API Key"
+            >
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100" [disabled]="executionForm.invalid">Ejecutar</button>
+
+          <div class="alert alert-success mt-3" *ngIf="showSuccessAlert">
+            {{ errorMessage }}
+          </div>
+          <div class="alert alert-danger mt-3" *ngIf="showErrorAlert">
+            {{ errorMessage }}
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Lado Derecho: Resultado de la Ejecución -->
+    <div class="col-12 col-md-7">
+      <div class="card shadow-sm p-4 result-area">
+        <h4>Resultado de la Ejecución:</h4>
+        <div class="output-box mt-3 p-3" *ngIf="executionResult">
+          <div *ngIf="resultIsHtml; else plainTextResult" [innerHtml]="executionResult"></div>
+          <ng-template #plainTextResult>
+            <pre>{{ executionResult }}</pre>
+          </ng-template>
+        </div>
+        <div *ngIf="!executionResult && !showErrorAlert" class="alert alert-info mt-3">
+          Presiona 'Ejecutar' para ver la ejecución del método.
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

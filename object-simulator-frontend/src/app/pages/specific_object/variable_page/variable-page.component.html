@@ -1,0 +1,15 @@
+<section class="container my-5">
+  <h2 class="fw-bold mb-4 text-center display-6">Gestión de Variables</h2>
+  <div class="row">
+    <div class="col-12 col-md-3">
+      <div class="d-flex flex-column gap-3 align-items-stretch">
+        <button class="btn btn-primary" (click)="onVisualizarTodos()">Visualizar todas las variables</button>
+        <button class="btn btn-outline-primary" (click)="onVisualizarPorId()">Visualizar variable por ID</button>
+      </div>
+    </div>
+    <div class="col">
+      <app-visualize-all *ngIf="showAll" [items]="variables"></app-visualize-all>
+      <app-visualize-by-id *ngIf="showById" [fetchObjectById]="getVariableById"></app-visualize-by-id>
+    </div>
+  </div>
+</section>

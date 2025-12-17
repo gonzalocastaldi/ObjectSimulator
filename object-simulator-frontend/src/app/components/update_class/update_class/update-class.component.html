@@ -1,0 +1,144 @@
+<div class="update-class-container">
+  <h2>Modificar Clase</h2>
+  
+  <form [formGroup]="updateClassForm" (ngSubmit)="onUpdateClassSubmit()">
+    <div class="form-group">
+      <label for="classSelect">Seleccionar clase a modificar</label>
+      <select id="classSelect" class="form-control" (change)="onClassSelect($event)" [value]="selectedClassId">
+        <option value="" disabled selected>Seleccione una clase</option>
+        <option *ngFor="let c of allClasses" [value]="c.id">{{c.name}}</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="name">Nombre de la clase</label>
+      <input 
+        type="text" 
+        id="name"
+        formControlName="name" 
+        placeholder="Ingrese el nombre"
+        [class.error]="updateClassForm.get('name')?.invalid && updateClassForm.get('name')?.touched"
+      >
+      <div class="error-message" *ngIf="updateClassForm.get('name')?.invalid && updateClassForm.get('name')?.touched">
+        El nombre es requerido
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="namespace">Namespace</label>
+      <input 
+        type="text" 
+        id="namespace"
+        formControlName="namespace" 
+        placeholder="Ingrese el namespace"
+        [class.error]="updateClassForm.get('namespace')?.invalid && updateClassForm.get('namespace')?.touched"
+      >
+      <div class="error-message" *ngIf="updateClassForm.get('namespace')?.invalid && updateClassForm.get('namespace')?.touched">
+        El namespace es requerido
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="parentClass">Clase padre (opcional)</label>
+      <input 
+        type="text" 
+        id="parentClass"
+        formControlName="parentClass" 
+        placeholder="Ingrese la clase padre"
+      >
+    </div>
+
+    <div class="checkbox-group">
+      <div class="checkbox-item">
+        <input type="checkbox" id="isAbstract" formControlName="isAbstract">
+        <label for="isAbstract">Abstract</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="isSealed" formControlName="isSealed">
+        <label for="isSealed">Sealed</label>
+      </div>
+    </div>
+
+    <!-- Atributos -->
+    <div class="section">
+      <h3>Atributos</h3>
+      <button type="button" class="btn btn-info" (click)="openAttributeModal()">
+        Agregar Atributo
+      </button>
+      <div class="list-container" *ngIf="attributesArray.length > 0">
+        <div class="list-item" *ngFor="let attr of attributesArray; let i = index">
+          <span>{{attr.name}}: {{attr.type}} ({{attr.accessModifier}})</span>
+          <button type="button" class="btn btn-danger" (click)="removeAttribute(i)">Eliminar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Métodos -->
+    <div class="section">
+      <h3>Métodos</h3>
+      <button type="button" class="btn btn-info" (click)="openMethodModal()">
+        Agregar Método
+      </button>
+      <div class="list-container" *ngIf="methodsArray.length > 0">
+        <div class="list-item" *ngFor="let method of methodsArray; let i = index">
+          <span>{{method.name}}(): {{method.returnType}} ({{method.accessModifier}})</span>
+          <button type="button" class="btn btn-danger" (click)="removeMethod(i)">Eliminar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interfaces -->
+    <div class="section">
+      <h3>Interfaces</h3>
+      <div class="interface-input">
+        <input 
+          type="text" 
+          [(ngModel)]="newInterface" 
+          [ngModelOptions]="{standalone: true}"
+          placeholder="Ingrese el nombre de la interfaz"
+          (keyup.enter)="addInterface()"
+          name="newInterface"
+        >
+        <button type="button" class="btn btn-info" (click)="addInterface()">Agregar</button>
+      </div>
+      <div class="list-container" *ngIf="interfacesArray.length > 0">
+        <div class="list-item" *ngFor="let interface of interfacesArray; let i = index">
+          <span>{{interface}}</span>
+          <button type="button" class="btn btn-danger" (click)="removeInterface(i)">Eliminar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="button-container">
+      <button type="button" class="btn btn-danger" (click)="onCancel()">Cancelar</button>
+      <button class="btn btn-primary" type="submit" [disabled]="!updateClassForm.valid">Actualizar</button>
+    </div>
+  </form>
+
+  <!-- Alertas de éxito y error -->
+  <div *ngIf="alertMessage" class="alert mt-3" [ngClass]="{'alert-success': alertType === 'success', 'alert-danger': alertType === 'error'}">
+    {{ alertMessage }}
+  </div>
+
+  <!-- Modal de Atributo -->
+  <div class="modal" *ngIf="showAttributeModal">
+    <div class="modal-content">
+      <app-create-attribute
+        [embedded]="true"
+        (formSubmit)="addAttribute($event)"
+        (cancel)="closeAttributeModal()">
+      </app-create-attribute>
+    </div>
+  </div>
+
+  <!-- Modal de Método -->
+  <div class="modal" *ngIf="showMethodModal">
+    <div class="modal-content">
+      <app-create-method
+        [standalone]="false"
+        (formSubmit)="addMethod($event)"
+        (cancel)="closeMethodModal()">
+      </app-create-method>
+    </div>
+  </div>
+</div>

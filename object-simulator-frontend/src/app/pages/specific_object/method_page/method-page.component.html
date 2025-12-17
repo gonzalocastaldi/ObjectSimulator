@@ -1,0 +1,46 @@
+<section class="container my-5">
+  <h2 class="fw-bold mb-4 text-center display-6">Gestión de Métodos</h2>
+  <div class="row">
+    <div class="col-12 col-md-3">
+      <div class="d-flex flex-column gap-3 align-items-stretch">
+        <button class="btn btn-primary" (click)="onVisualizarTodos()">Visualizar todos los métodos</button>
+        <button class="btn btn-outline-primary" (click)="onVisualizarPorId()">Visualizar método por ID</button>
+        <button class="btn btn-success" (click)="onCrear()">Crear método</button>
+        <button class="btn btn-danger" (click)="onEliminar()">Eliminar método</button>
+      </div>
+    </div>
+    <div class="col-12 col-md-9">
+      <div *ngIf="showDeleteByIdInput" class="delete-by-id-container">
+        <app-delete-by-id
+          [deleteObjectById]="methodService.deleteMethod.bind(methodService)"
+          [fetchObjects]="methodService.getAllMethods.bind(methodService)"
+          objectName="método"
+          (deleted)="closeDeleteByIdInput()"
+          (cancel)="closeDeleteByIdInput()">
+        </app-delete-by-id>
+      </div>
+
+      <!-- Componente para crear método -->
+      <div *ngIf="showCreateMethodForm" class="create-form-container">
+        <app-create-method
+          (formSubmit)="onMethodCreated($event)"
+          (cancel)="closeCreateMethodForm()">
+        </app-create-method>
+      </div>
+
+      <!-- Componente para visualizar por ID -->
+      <div *ngIf="showVisualizeByIdInput" class="visualize-by-id-container">
+        <app-visualize-by-id [fetchObjectById]="methodService.getMethodById.bind(methodService)"></app-visualize-by-id>
+      </div>
+
+      <!-- Componente para visualizar todos -->
+      <div *ngIf="methods.length > 0 && hasSearched && !showVisualizeByIdInput && !showCreateMethodForm && !showDeleteByIdInput">
+        <h3 class="mt-4 mb-3">Listado de Métodos</h3>
+        <app-visualize-all [items]="methods"></app-visualize-all>
+      </div>
+      <div *ngIf="hasSearched && methods.length === 0 && !showVisualizeByIdInput && !showCreateMethodForm && !showDeleteByIdInput" class="alert alert-info mt-4" role="alert">
+        No hay métodos para mostrar. Presiona "Visualizar todos los métodos" para cargarlos.
+      </div>
+    </div>
+  </div>
+</section>

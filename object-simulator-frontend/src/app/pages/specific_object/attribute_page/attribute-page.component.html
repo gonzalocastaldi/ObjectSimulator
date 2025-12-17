@@ -1,0 +1,56 @@
+<section class="container my-5">
+  <h2 class="fw-bold mb-4 text-center display-6">Gestión de Atributos</h2>
+  <div class="row">
+    <div class="col-12 col-md-3">
+      <div class="d-flex flex-column gap-3 align-items-stretch">
+        <button class="btn btn-primary" (click)="onVisualizarTodos()">Visualizar todos los atributos</button>
+        <button class="btn btn-outline-primary" (click)="onVisualizarPorId()">Visualizar atributo por ID</button>
+        <button class="btn btn-success" (click)="onCrear()">Crear atributo</button>
+        <button class="btn btn-warning" (click)="onModificar()">Modificar atributo</button>
+        <button class="btn btn-danger" (click)="onEliminar()">Eliminar atributo</button>
+      </div>
+    </div>
+    <div class="col-12 col-md-9">
+      <!-- Formulario de creación de atributo -->
+      <div *ngIf="showCreateAttributeForm" class="create-form-container">
+        <app-create-attribute
+          (formSubmit)="onAttributeCreated($event)"
+          (cancel)="closeCreateAttributeForm()">
+      </app-create-attribute>
+      </div>
+
+      <!-- Formulario de modificación de atributo -->
+      <div *ngIf="showUpdateAttributeForm" class="update-form-container">
+        <app-update-attribute
+          (formSubmit)="onAttributeUpdated()"
+          (cancel)="closeUpdateAttributeForm()">
+        </app-update-attribute>
+      </div>
+  
+      <!-- Componente para eliminar atributo -->
+      <div *ngIf="showDeleteByIdInput" class="delete-by-id-container">
+        <app-delete-by-id
+          [deleteObjectById]="deleteAttributeVoid.bind(this)"
+          [fetchObjects]="attributeService.getAllAttributes.bind(attributeService)"
+          objectName="atributo"
+          (deleted)="onAttributeDeleted()"
+          (cancel)="closeDeleteByIdInput()">
+        </app-delete-by-id>
+      </div>
+      
+      <!-- Lista de atributos -->
+      <div *ngIf="!showCreateAttributeForm && !showDeleteByIdInput && !showUpdateAttributeForm">
+        <div *ngIf="attributes.length > 0 && !showVisualizeByIdInput">
+          <h3 class="mt-4 mb-3">Listado de Atributos</h3>
+          <app-visualize-all [items]="attributes"></app-visualize-all>
+        </div>
+        <div *ngIf="showVisualizeByIdInput">
+          <app-visualize-by-id [fetchObjectById]="attributeService.getAttributeById.bind(attributeService)"></app-visualize-by-id>
+        </div>
+        <div *ngIf="hasSearched && attributes.length === 0" class="alert alert-info mt-4" role="alert">
+          No hay atributos para mostrar. Presiona "Visualizar todos los atributos" para cargarlos.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

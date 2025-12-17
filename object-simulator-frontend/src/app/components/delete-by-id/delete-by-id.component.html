@@ -1,0 +1,19 @@
+<div class="card mt-4 p-4 shadow-sm">
+  <h3 class="mt-4 mb-3">Eliminar {{ objectName }}</h3>
+  <div class="mb-3">
+    <label for="objectIdInput" class="form-label">Selecciona {{ objectName }}:</label>
+    <select class="form-select" id="objectIdInput" [(ngModel)]="objectId">
+      <option value="" disabled selected>Seleccione {{ objectName }}</option>
+      <option *ngFor="let item of objects" [value]="item.id">{{ getDisplayName(item) }}</option>
+    </select>
+  </div>
+  <div class="button-group-small">
+    <button class="btn btn-secondary" (click)="onCancel()">Cancelar</button>
+    <button class="btn btn-danger" (click)="onDeleteObject()" [disabled]="!objectId">Eliminar {{ objectName }}</button>
+  </div>
+
+  <!-- Alertas de éxito y error -->
+  <div *ngIf="alertMessage" class="alert mt-3" [ngClass]="{'alert-success': alertType === 'success', 'alert-danger': alertType === 'error'}">
+    {{ alertMessage }}
+  </div>
+</div>

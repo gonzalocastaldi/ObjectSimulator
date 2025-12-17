@@ -1,0 +1,37 @@
+<div class="card mt-4 p-4 shadow-sm">
+  <h3 class="mt-4 mb-3">Visualizar objeto por id</h3>
+  <div class="mb-3">
+    <label for="objectIdInput" class="form-label">Ingresa el ID del objeto:</label>
+    <input type="text" class="form-control" id="objectIdInput" [(ngModel)]="objectId" placeholder="Ej: 123e4567-e89b-12d3-a456-426614174000">
+  </div>
+  <button class="btn btn-primary" (click)="onSearchClass()">Buscar</button>
+
+  <!-- Alerta de error -->
+  <div *ngIf="showErrorAlert" class="alert alert-danger mt-4" role="alert">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="hasSearched && foundObject" class="mt-4">
+    <h3>Detalles del objeto:</h3>
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped">
+        <tbody>
+          <tr *ngIf="foundObject['name']">
+            <th scope="row"><b>name:</b></th>
+            <td><b>{{ foundObject['name'] }}</b></td>
+          </tr>
+          <ng-container *ngFor="let key of foundObject | keyvalue">
+            <tr *ngIf="key.key !== 'name' && foundObject[key.key] !== null && foundObject[key.key] !== undefined">
+              <th scope="row">{{ key.key }}:</th>
+              <td>{{ formatFieldValue(key.key, key.value) }}</td>
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div *ngIf="hasSearched && !foundObject && !showErrorAlert" class="alert alert-warning mt-4" role="alert">
+    No se encontró ningun objeto con el ID proporcionado.
+  </div>
+</div>

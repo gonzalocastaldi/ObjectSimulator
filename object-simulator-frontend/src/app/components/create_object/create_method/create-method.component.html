@@ -1,0 +1,166 @@
+<div class="create-method-container">
+  <h2>Crear Método</h2>
+  
+  <!-- Alerta de éxito -->
+  <div class="alert alert-success" *ngIf="showSuccessAlert">
+    Método creado exitosamente.
+  </div>
+
+  <!-- Alerta de error -->
+  <div class="alert alert-danger" *ngIf="showErrorAlert">
+    {{ errorMessage }}
+  </div>
+  
+  <form [formGroup]="methodForm" (ngSubmit)="onSubmit()">
+    <div class="form-group" *ngIf="standalone">
+      <label for="classId">ID de la clase</label>
+      <input
+        type="text"
+        id="classId"
+        formControlName="classId"
+        placeholder="Ingrese el ID de la clase"
+        [class.error]="methodForm.get('classId')?.invalid && methodForm.get('classId')?.touched"
+      >
+      <div class="error-message" *ngIf="methodForm.get('classId')?.invalid && methodForm.get('classId')?.touched">
+        El ID de la clase es requerido
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="name">Nombre del método</label>
+      <input 
+        type="text" 
+        id="name"
+        formControlName="name" 
+        placeholder="Ingrese el nombre"
+        [class.error]="methodForm.get('name')?.invalid && methodForm.get('name')?.touched"
+      >
+      <div class="error-message" *ngIf="methodForm.get('name')?.invalid && methodForm.get('name')?.touched">
+        El nombre es requerido
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="returnType">Tipo de retorno</label>
+      <input 
+        type="text" 
+        id="returnType"
+        formControlName="returnType" 
+        placeholder="Ingrese el tipo de retorno"
+        [class.error]="methodForm.get('returnType')?.invalid && methodForm.get('returnType')?.touched"
+      >
+      <div class="error-message" *ngIf="methodForm.get('returnType')?.invalid && methodForm.get('returnType')?.touched">
+        El tipo de retorno es requerido
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="accessModifier">Modificador de acceso</label>
+      <select 
+        id="accessModifier"
+        formControlName="accessModifier"
+        [class.error]="methodForm.get('accessModifier')?.invalid && methodForm.get('accessModifier')?.touched"
+      >
+        <option *ngFor="let modifier of accessModifiers" [value]="modifier">
+          {{modifier}}
+        </option>
+      </select>
+    </div>
+
+    <div class="checkbox-group">
+      <div class="checkbox-item">
+        <input type="checkbox" id="isAbstract" formControlName="isAbstract">
+        <label for="isAbstract">Abstract</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="isSealed" formControlName="isSealed">
+        <label for="isSealed">Sealed</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="isStatic" formControlName="isStatic">
+        <label for="isStatic">Static</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="isVirtual" formControlName="isVirtual">
+        <label for="isVirtual">Virtual</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="isOverride" formControlName="isOverride">
+        <label for="isOverride">Override</label>
+      </div>
+    </div>
+
+    <!-- Parámetros -->
+    <div class="section">
+      <h3>Parámetros</h3>
+      <button type="button" class="btn btn-secondary" (click)="openParameterModal()">
+        Agregar Parámetro
+      </button>
+      <div class="list-container" *ngIf="parameters.length > 0">
+        <div class="list-item" *ngFor="let param of parameters; let i = index">
+          <span>{{param.name}}: {{param.type}}</span>
+          <button type="button" class="btn btn-danger" (click)="removeParameter(i)">Eliminar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Variables locales -->
+    <div class="section">
+      <h3>Variables Locales</h3>
+      <button type="button" class="btn btn-secondary" (click)="openVariableModal()">
+        Agregar Variable
+      </button>
+      <div class="list-container" *ngIf="localVariables.length > 0">
+        <div class="list-item" *ngFor="let variable of localVariables; let i = index">
+          <span>{{variable.name}}: {{variable.type}}</span>
+          <button type="button" class="btn btn-danger" (click)="removeVariable(i)">Eliminar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Métodos invocados -->
+    <div class="section">
+      <h3>Métodos Invocados</h3>
+      <div class="invoke-method-input">
+        <input 
+          type="text" 
+          [(ngModel)]="newInvokeMethod" 
+          [ngModelOptions]="{standalone: true}"
+          placeholder="Ingrese el nombre del método"
+        >
+        <button type="button" class="btn btn-secondary" (click)="addInvokeMethod()">Agregar</button>
+      </div>
+      <div class="list-container" *ngIf="invokedMethods.length > 0">
+        <div class="list-item" *ngFor="let method of invokedMethods; let i = index">
+          <span>{{method}}</span>
+          <button type="button" class="btn btn-danger" (click)="removeInvokeMethod(i)">Eliminar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="button-container">
+      <button type="button" class="btn btn-secondary" (click)="onCancel()">Cancelar</button>
+      <button type="submit" class="btn btn-primary" [disabled]="!methodForm.valid">Crear</button>
+    </div>
+  </form>
+
+  <!-- Modal de Parámetro -->
+  <div class="modal" *ngIf="showParameterModal">
+    <div class="modal-content">
+      <app-create-parameter
+        (formSubmit)="addParameter($event)"
+        (cancel)="closeParameterModal()">
+      </app-create-parameter>
+    </div>
+  </div>
+
+  <!-- Modal de Variable -->
+  <div class="modal" *ngIf="showVariableModal">
+    <div class="modal-content">
+      <app-create-variable
+        (formSubmit)="addVariable($event)"
+        (cancel)="closeVariableModal()">
+      </app-create-variable>
+    </div>
+  </div>
+</div> 
